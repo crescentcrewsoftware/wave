@@ -1,0 +1,21 @@
+*{box-sizing:border-box;font-family:Segoe UI,Arial,Helvetica,sans-serif}
+body{display:flex;min-height:100vh;align-items:center;justify-content:center;background:#0f1724;color:#e6eef8;margin:0}
+main{width:720px;padding:28px;border-radius:10px;background:linear-gradient(180deg,#0b1020 0%, #0f1724 100%);box-shadow:0 8px 30px rgba(2,6,23,.6)}
+h1{margin:0 0 12px 0;font-size:20px}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.controls button, .controls input{padding:8px 10px;border-radius:6px;border:none}
+.controls button{background:#1f2937;color:#e6eef8;cursor:pointer}
+.controls button:disabled{opacity:.45;cursor:default}
+#status{font-weight:600;margin:8px 0}
+.hint{opacity:.8;font-size:13px}
+
+/* DAW layout */
+#daw{display:flex;gap:8px;margin-top:12px}
+#trackList{width:200px;background:#0b1220;padding:8px;border-radius:6px;max-height:320px;overflow:auto}
+#timeline{flex:1;background:#081018;padding:8px;border-radius:6px;position:relative;overflow:hidden}
+#timelineHeader{color:#9fb3c8;margin-bottom:6px}
+#ruler{height:24px;background:linear-gradient(90deg,#0b1522,#071018);border-bottom:1px solid rgba(255,255,255,.03);position:relative}
+#lanes{position:relative;height:240px;overflow:auto}
+.lane{height:60px;border-bottom:1px solid rgba(255,255,255,.03);display:flex;align-items:center;padding:6px}
+.lane .wave{height:40px;background:linear-gradient(90deg,#183140,#0b2a3a);border-radius:4px;width:80%}
+#playhead{position:absolute;left:0;top:0;width:2px;background:#ff6b6b;height:100%;z-index:10}

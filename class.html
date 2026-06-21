@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <title>Example — class.html</title>
+  <style>
+    html,body{height:100%}
+    :root{--accent:#ff6b6b;--accent2:#ffd93d;--card:#ffffff}
+    body{
+      margin:0;
+      font-family: 'Comic Sans MS', 'Comic Neue', system-ui, Arial, sans-serif;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:linear-gradient(135deg,var(--accent) 0%, #60c5ff 100%);
+      min-height:100vh;
+      padding:1rem;
+      color:#102a43;
+      font-size:18px;
+    }
+    .container{max-width:900px;width:100%;text-align:center;background:var(--card);padding:1.5rem;border-radius:12px;box-shadow:0 10px 30px rgba(16,24,40,0.12);}
+    h1{font-size:2.2rem;margin:0 0 .25rem;color:#0b63c7}
+    p{margin:.5rem 0}
+    img{max-width:100%;height:auto;border-radius:8px;display:block;margin:0.5rem auto}
+    figure figcaption{font-size:.9rem;color:#334155;margin-top:.25rem}
+    ul{list-style:circle;margin:0.5rem auto;padding-left:1.2rem;display:inline-block;text-align:left}
+    button{background:var(--accent);color:#fff;border:none;padding:.6rem 1rem;border-radius:8px;cursor:pointer;font-weight:700}
+    table{border-collapse:collapse;margin:1rem auto;width:80%;border-radius:8px;overflow:hidden}
+    table th,table td{border:1px solid #f0f4f8;padding:10px;background:#fbfdff}
+    form{margin:1rem 0}
+    blockquote{font-style:italic;color:#1f2937;border-left:6px solid var(--accent2);padding-left:1rem;margin:1rem auto;width:80%;background:#fffbe6}
+    details{margin-top:1rem;text-align:left;padding:0.5rem;border-radius:6px;background:#f8fafc}
+    code{background:#eef2ff;padding:2px 6px;border-radius:4px}
+    /* badge maker styles */
+    .badge-maker{margin:1rem auto;padding:1rem;border-radius:8px;background:linear-gradient(180deg,#fff,#f7fbff);width:90%;max-width:720px}
+    .badge-preview{display:inline-block;padding:12px 18px;border-radius:12px;font-weight:800;font-size:1.2rem;color:#fff;margin-top:.5rem}
+    .controls{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin-top:.5rem}
+    .controls input[type="text"]{padding:.4rem .6rem;border-radius:6px;border:1px solid #dbeafe}
+    .controls label{display:flex;align-items:center;gap:.4rem}
+  </style>
+</head>
+<body>
+  <div class="container">
+  <h1>Welcome, explorers! 🌟</h1>
+  <p>Welcome to a fun page made just for kids age 10 — easy words and big colors.</p>
+  <p><em>Hi friends!</em></p>
+
+  <p>This is <strong>super</strong> and <em>fun</em> — try the buttons and the little games below.</p>
+
+  <p>Want to learn more? Try a kid-safe site: <a href="https://example.com" target="_blank" rel="noopener">click here</a>.</p>
+
+  <figure>
+    <img src="images/actual-image.svg" alt="Colorful banner showing Actual Image" width="300">
+    <figcaption>Picture: bright and colorful banner</figcaption>
+  </figure>
+
+  <ul>
+    <li>Play games</li>
+    <li>Read fun facts</li>
+  </ul>
+
+  <button type="button" onclick="alert('You found a surprise! 🎉')">Press me!</button>
+
+  <blockquote>
+    Fun fact: Honey never spoils — archaeologists found edible honey in old tombs!
+  </blockquote>
+
+  <table>
+    <caption>Snack Chart</caption>
+    <thead>
+      <tr><th>Snack</th><th>How many?</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Apples</td><td>3</td></tr>
+      <tr><td>Carrots</td><td>4</td></tr>
+    </tbody>
+  </table>
+
+  <form onsubmit="event.preventDefault(); var name=this.querySelector('input[name=name]').value||'friend'; alert('Hello, '+name+'! Nice to meet you 😊')">
+    <label for="name">Your name: </label>
+    <input id="name" name="name" type="text" placeholder="Type your name">
+    <button type="submit">Say hi</button>
+  </form>
+
+  <details>
+    <summary>Did you know?</summary>
+    <p>Penguins can't fly, but they swim super fast!</p>
+  </details>
+
+  <section class="badge-maker" aria-labelledby="badgeTitle">
+    <h2 id="badgeTitle">Make your own badge</h2>
+    <p>Type your name, pick a color, and choose an emoji — see it appear below!</p>
+
+    <div class="controls">
+      <label> Name: <input id="badgeName" type="text" placeholder="Your name"></label>
+      <label> Color: <input id="badgeColor" type="color" value="#ff6b6b"></label>
+      <label> Emoji:
+        <select id="badgeEmoji">
+          <option>🌟</option>
+          <option>🎈</option>
+          <option>🔥</option>
+          <option>😊</option>
+          <option>🚀</option>
+        </select>
+      </label>
+      <label> Size: <input id="badgeSize" type="range" min="14" max="40" value="20"></label>
+    </div>
+
+    <div style="text-align:center">
+      <div id="preview" class="badge-preview" style="background:#ff6b6b">🌟 Kid</div>
+    </div>
+  </section>
+
+  </div>
+
+</body>
+</html>
+<script>
+// Badge maker interactivity
+;(function(){
+  const nameEl=document.getElementById('badgeName');
+  const colorEl=document.getElementById('badgeColor');
+  const emojiEl=document.getElementById('badgeEmoji');
+  const sizeEl=document.getElementById('badgeSize');
+  const preview=document.getElementById('preview');
+
+  function update(){
+    const name = (nameEl.value||'Kid').slice(0,20);
+    const emoji = (emojiEl.value||'🌟');
+    const color = colorEl.value||'#ff6b6b';
+    const size = (sizeEl.value||20)+'px';
+    preview.textContent = emoji + ' ' + name;
+    preview.style.background = color;
+    preview.style.fontSize = size;
+  }
+
+  [nameEl,colorEl,emojiEl,sizeEl].forEach(el=>el.addEventListener('input', update));
+  update();
+})();
+</script>

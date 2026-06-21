@@ -1,0 +1,13 @@
+{
+  "name": "minecraft-sandbox",
+  "version": "1.0.0",
+  "description": "A simple web-based Minecraft-like survival game",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "dev": "python -m http.server 8000"
+  },
+  "keywords": ["game", "minecraft", "web", "three.js"],
+  "author": "",
+  "license": "MIT"
+}
